@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Growth OS 本科生成长管理工作台 · 手机免登录版"><title>Growth OS · 手机免登录版</title><link rel="stylesheet" href="style.css?v=m1"><link rel="stylesheet" href="dashboard.css?v=m1"><link rel="stylesheet" href="insights.css?v=m1"><link rel="stylesheet" href="submission.css?v=m1"><link rel="stylesheet" href="opportunity-radar.css?v=m1"><link rel="stylesheet" href="phone-v2.css"><script src="phone-runtime-v2.js" defer></script><script src="growth.js?v=m1" defer></script><script src="charts.js?v=m1" defer></script><script src="records.js?v=m1" defer></script><script src="assessment.js?v=m1" defer></script><script src="dashboard.js?v=m1" defer></script><script src="insights.js?v=m1" defer></script><script src="academics.js?v=m1" defer></script><script src="submission.js?v=m1" defer></script><script src="opportunity-radar.js?v=m1" defer></script><script src="app.js?v=m1" defer></script><script src="phone-sjcl.js" defer></script><script src="phone-unlock-v2.js" defer></script></head><body>
+<section id="phone-gate" aria-labelledby="phone-title">
+  <div class="phone-gate-card">
+    <p class="phone-brand">Growth OS</p>
+    <h1 id="phone-title">查看个人成长记录</h1>
+    <p>如果微信没有自动载入，请粘贴原来的完整个人链接。</p>
+    <form id="phone-unlock-form">
+      <label class="field" for="phone-code">原来的个人链接</label>
+      <input type="text" id="phone-code" maxlength="300" autocapitalize="off" spellcheck="false" autocomplete="off" required>
+      <button class="primary" type="submit">打开我的记录</button>
+    </form>
+    <p id="phone-message" role="status"></p>
+    <div id="phone-options" class="toolbar" hidden>
+      <button type="button" class="primary" id="phone-apply">备份后载入</button>
+      <button type="button" class="quiet" id="phone-keep">查看手机已有记录</button>
+    </div>
+  </div>
+</section>
+<div id="phone-site" hidden>
+<aside><a class="brand" href="#home"><span>✳</span><div>Growth OS<small>个人成长操作系统</small></div></a><nav id="nav" aria-label="功能导航"></nav><label class="mobile-navigation">全部模块<select id="mobile-nav"></select></label></aside>
+<main><header><span id="crumb">我的工作台</span><time id="today"></time></header><div id="page"></div></main>
+<dialog id="editor" aria-labelledby="dialog-title"><form id="form"><div class="section"><h2 id="dialog-title"></h2><button class="quiet" id="close" type="button" aria-label="关闭">✕</button></div><div id="fields"></div><div class="actions"><button type="button" id="remove" class="danger">删除</button><button class="primary" type="submit">保存</button></div></form></dialog><input type="file" id="import" accept=".json,application/json" hidden><div id="toast" role="status"></div>
+</div>
+</body></html>
