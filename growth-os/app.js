@@ -32,13 +32,14 @@ seed.plan=[
 seed.assessment=structuredClone(assessmentSeed);
 for(const list of Object.values(seed)) list.forEach((item,index)=>item.id=String(index+1));
 seed.submissionItems=defaultSubmissionItems();
+seed.achievements.push({id:'achievement-physical-fitness-pass-2026',title:'体质健康测试合格',status:'校园实践',term:'大一上',note:'体测达到合格标准，综测认定 1.5 分。'});
 seed.g43Defaults=1;
 seed.radarDefaults=1;
 const key='growth-os-v1';
 const blank=()=>structuredClone(seed);
 const newId=()=>globalThis.crypto?.randomUUID?.()??String(Date.now());
 let data=blank();
-try {const saved=localStorage.getItem(key); if(saved) data=validate(JSON.parse(saved));} catch {notice('读取浏览器记录失败，当前显示初始内容。');}
+try {const saved=localStorage.getItem(key); if(saved){data=validate(JSON.parse(saved));const recordId='achievement-physical-fitness-pass-2026';if(!data.achievements.some(item=>item.id===recordId||item.title==='体质健康测试合格')){data.achievements.push({id:recordId,title:'体质健康测试合格',status:'校园实践',term:'大一上',note:'体测达到合格标准，综测认定 1.5 分。'});localStorage.setItem(key,JSON.stringify(data));}}} catch {notice('读取浏览器记录失败，当前显示初始内容。');}
 let current='home', active=null, filter='全部', opportunityCategory='', projectId='', chartMonth='', trendSkill='', recordYear='';
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date());
 const safe=(value='')=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
